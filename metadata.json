@@ -1,0 +1,6 @@
+{
+  "name": "অর্ডার খাতা — ছোট দোকানের হিসাব",
+  "description": "বাংলাদেশের ছোট দোকানের জন্য সহজ বাংলা অর্ডার খাতা। নতুন অর্ডার যোগ করুন, পরিশোধ ও ডেলিভারি চিহ্নিত করুন, এবং আজকের বিক্রি ও বাকি টাকার হিসাব রাখুন।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
