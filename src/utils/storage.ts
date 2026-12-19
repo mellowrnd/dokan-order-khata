@@ -131,17 +131,24 @@ export function saveOrders(orders: Order[]): void {
   }
 }
 
+const DEFAULT_SHOP_NAME = 'রহিম স্টোর';
+const LEGACY_DEFAULT_SHOP_NAME = 'আমার দোকানের খাতা';
+
 export function loadShopName(): string {
   try {
-    return localStorage.getItem(SHOP_NAME_KEY) || 'আমার দোকানের খাতা';
+    const saved = localStorage.getItem(SHOP_NAME_KEY);
+    if (!saved || saved === LEGACY_DEFAULT_SHOP_NAME) {
+      return DEFAULT_SHOP_NAME;
+    }
+    return saved;
   } catch {
-    return 'আমার দোকানের খাতা';
+    return DEFAULT_SHOP_NAME;
   }
 }
 
 export function saveShopName(name: string): void {
   try {
-    localStorage.setItem(SHOP_NAME_KEY, name.trim() || 'আমার দোকানের খাতা');
+    localStorage.setItem(SHOP_NAME_KEY, name.trim() || DEFAULT_SHOP_NAME);
   } catch {
     // Ignore storage errors
   }

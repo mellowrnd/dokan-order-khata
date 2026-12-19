@@ -224,6 +224,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Header
+        shopName={shopName}
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         onOpenBackup={() => setIsBackupModalOpen(true)}
@@ -232,17 +233,12 @@ export default function App() {
 
       <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {/* Workspace Context Row + Mobile Tab Switcher */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              {shopName}
-            </h1>
-            <p className="mt-1 text-sm text-slate-500">
-              <span>{todayFullLabel}</span>
-              <span className="mx-2" aria-hidden="true">·</span>
-              <span>তথ্য এই ব্রাউজারেই নিরাপদে সংরক্ষিত</span>
-            </p>
-          </div>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <p className="text-sm text-slate-600 font-medium">
+            <span className="text-slate-900 font-semibold">{todayFullLabel}</span>
+            <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
+            <span>তথ্য এই ব্রাউজারেই নিরাপদে সংরক্ষিত</span>
+          </p>
 
           {/* Mobile / Tablet Navigation Tabs */}
           <div className="flex md:hidden items-center gap-1 p-1 bg-slate-200/70 rounded-lg overflow-x-auto">

@@ -35,7 +35,7 @@ export function BackupModal({
 
   const handleSaveShopName = (e: React.FormEvent) => {
     e.preventDefault();
-    onUpdateShopName(nameDraft.trim() || 'আমার দোকানের খাতা');
+    onUpdateShopName(nameDraft.trim() || 'রহিম স্টোর');
     setImportMessage({ type: 'success', text: 'দোকানের নাম সংরক্ষণ করা হয়েছে।' });
   };
 

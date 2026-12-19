@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react';
 import { NavTab } from '../types/order';
 
 interface HeaderProps {
+  shopName: string;
   activeTab: NavTab;
   onSelectTab: (tab: NavTab) => void;
   onOpenBackup: () => void;
@@ -9,6 +10,7 @@ interface HeaderProps {
 }
 
 export function Header({
+  shopName,
   activeTab,
   onSelectTab,
   onOpenBackup,
@@ -22,14 +24,21 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        <button
-          type="button"
-          onClick={() => onSelectTab('today')}
-          className="font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 rounded-sm cursor-pointer"
-        >
-          অর্ডার খাতা
-        </button>
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-6 sm:gap-8">
+        <div className="shrink-0">
+          <h1 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight leading-tight text-slate-900 whitespace-nowrap">
+            <button
+              type="button"
+              onClick={() => onSelectTab('today')}
+              className="text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 rounded-sm cursor-pointer"
+            >
+              {shopName}
+            </button>
+          </h1>
+          <p className="text-xs text-slate-500 font-medium mt-0.5 whitespace-nowrap">
+            আজকের হিসাব এক নজরে
+          </p>
+        </div>
 
         <nav
           aria-label="প্রধান নেভিগেশন"
